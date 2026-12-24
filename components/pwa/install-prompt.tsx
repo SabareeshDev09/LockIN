@@ -76,14 +76,14 @@ export function InstallPrompt() {
     <div
       role="region"
       aria-label="Install LOCK IN app"
-      className="fixed bottom-20 left-4 right-4 z-50 md:bottom-6 md:left-auto md:right-6 md:w-88 rounded-2xl border border-accent/30 bg-card/95 p-4 shadow-2xl shadow-black/60 backdrop-blur-md"
+      className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] left-3.5 right-3.5 z-50 md:bottom-6 md:left-auto md:right-6 md:w-88 rounded-2xl border border-accent/30 bg-card/95 p-4 shadow-2xl shadow-black/60 backdrop-blur-md"
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="flex items-start gap-3">
+        <div className="flex min-w-0 items-start gap-3">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-accent/30 bg-accent-soft text-accent">
             <Download className="h-4 w-4" />
           </div>
-          <div>
+          <div className="min-w-0">
             <p className="text-sm font-semibold text-foreground">
               Install LOCK IN
             </p>

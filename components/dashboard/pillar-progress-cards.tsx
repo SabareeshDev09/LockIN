@@ -77,12 +77,12 @@ function SinglePillarCard({
   return (
     <Card className="flex flex-col">
       <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0 pb-3">
-        <div>
+        <div className="min-w-0">
           <CardTitle className="flex items-center gap-2">
             {isAcademic ? (
-              <GraduationCap className="h-4 w-4 text-accent" />
+              <GraduationCap className="h-4 w-4 shrink-0 text-accent" />
             ) : (
-              <Code2 className="h-4 w-4 text-accent" />
+              <Code2 className="h-4 w-4 shrink-0 text-accent" />
             )}
             <span>{isAcademic ? "Academics Progress" : "Career & Skills"}</span>
           </CardTitle>
@@ -95,7 +95,7 @@ function SinglePillarCard({
           </CardDescription>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1.5">
           <Button
             type="button"
             variant={showForm ? "secondary" : "outline"}
@@ -139,7 +139,7 @@ function SinglePillarCard({
               className="h-9 text-xs"
               required
             />
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-3">
               <Input
                 type="number"
                 min={0}

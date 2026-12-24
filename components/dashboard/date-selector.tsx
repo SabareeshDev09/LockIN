@@ -94,7 +94,7 @@ export function DateSelector({
       </div>
 
       {/* 7-day quick history strip */}
-      <div className="grid grid-cols-7 gap-1.5" role="group" aria-label="Last 7 days">
+      <div className="grid grid-cols-7 gap-1 sm:gap-1.5" role="group" aria-label="Last 7 days">
         {recentDays.map((dayKey) => {
           const active = dayKey === selectedDate;
           const isCurrentToday = dayKey === todayKey;
@@ -109,18 +109,18 @@ export function DateSelector({
               aria-pressed={active}
               aria-label={`View ${dayKey}${hasActivity ? " (activity logged)" : ""}`}
               className={cn(
-                "flex flex-col items-center justify-center rounded-xl border py-2 px-1 transition-all cursor-pointer",
+                "flex min-w-0 flex-col items-center justify-center rounded-xl border py-1.5 sm:py-2 px-0.5 sm:px-1 transition-all cursor-pointer",
                 active
                   ? "border-accent/50 bg-accent-soft text-foreground"
                   : "border-transparent bg-surface/70 text-muted hover:border-border hover:text-foreground"
               )}
             >
-              <span className="text-[10px] font-medium uppercase tracking-wide text-muted-subtle">
+              <span className="text-[9px] sm:text-[10px] font-medium uppercase tracking-wide text-muted-subtle">
                 {formatWeekdayShort(dayKey).slice(0, 3)}
               </span>
               <span
                 className={cn(
-                  "mt-0.5 text-sm font-semibold tabular-nums",
+                  "mt-0.5 text-xs sm:text-sm font-semibold tabular-nums",
                   active ? "text-accent" : isCurrentToday ? "text-foreground" : "text-muted"
                 )}
               >

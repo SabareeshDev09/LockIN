@@ -435,12 +435,12 @@ export function AcademicsModule() {
           </CardHeader>
           <CardContent className="space-y-4">
             <form onSubmit={handleSaveSubject} className="space-y-2.5 rounded-xl border border-border bg-surface p-3.5">
-              <div className="grid gap-2.5 sm:grid-cols-4">
+              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
                 <Input placeholder="Code (e.g., 21CSC205J)" value={subCode} onChange={(e) => setSubCode(e.target.value)} className="h-9 text-xs" />
-                <Input placeholder="Subject name" value={subName} onChange={(e) => setSubName(e.target.value)} className="h-9 text-xs sm:col-span-2" required />
+                <Input placeholder="Subject name" value={subName} onChange={(e) => setSubName(e.target.value)} className="h-9 text-xs sm:col-span-2 lg:col-span-2" required />
                 <Input type="number" min={1} max={10} placeholder="Credits" value={subCredits} onChange={(e) => setSubCredits(e.target.value)} className="h-9 text-xs" aria-label="Credits" />
               </div>
-              <div className="grid gap-2.5 grid-cols-2 sm:grid-cols-6 items-end">
+              <div className="grid gap-2.5 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 items-end">
                 <div className="space-y-1">
                   <span className="text-[10px] text-muted-subtle">Internal</span>
                   <Input type="number" min={0} value={subInt} onChange={(e) => setSubInt(e.target.value)} className="h-9 text-xs" />
@@ -536,7 +536,7 @@ export function AcademicsModule() {
             </select>
           </CardHeader>
           <CardContent className="space-y-4">
-            <form onSubmit={handleSaveAssignment} className="grid gap-2.5 sm:grid-cols-5 rounded-xl border border-border bg-surface p-3.5 items-end">
+            <form onSubmit={handleSaveAssignment} className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5 rounded-xl border border-border bg-surface p-3.5 items-end">
               <Input placeholder="Assignment / lab record" value={asTitle} onChange={(e) => setAsTitle(e.target.value)} className="h-9 text-xs sm:col-span-2" required />
               <Input type="date" value={asDue} onChange={(e) => setAsDue(e.target.value)} className="h-9 text-xs" required />
               <select value={asPrio} onChange={(e) => setAsPrio(e.target.value as AssignmentItem["priority"])} className="h-9 rounded-xl border border-border bg-card px-2.5 text-xs text-foreground">
@@ -592,7 +592,7 @@ export function AcademicsModule() {
             <CardDescription>Cycle tests, lab practicals, and end-semester exam dates.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <form onSubmit={handleSaveExam} className="grid gap-2.5 sm:grid-cols-5 rounded-xl border border-border bg-surface p-3.5 items-end">
+            <form onSubmit={handleSaveExam} className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5 rounded-xl border border-border bg-surface p-3.5 items-end">
               <Input placeholder="Subject name" value={exSub} onChange={(e) => setExSub(e.target.value)} className="h-9 text-xs sm:col-span-2" required />
               <select value={exType} onChange={(e) => setExType(e.target.value as ExamItem["type"])} className="h-9 rounded-xl border border-border bg-card px-2.5 text-xs text-foreground">
                 <option value="CT1">CT1</option>
@@ -612,14 +612,14 @@ export function AcademicsModule() {
               <ul className="space-y-2">
                 {semExams.map((ex) => (
                   <li key={ex.id} className="flex items-center justify-between gap-3 rounded-xl border border-border bg-surface p-3.5">
-                    <div>
+                    <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <Badge variant="accent">{ex.type}</Badge>
-                        <p className="text-sm font-medium text-foreground">{ex.subjectName}</p>
+                        <p className="text-sm font-medium text-foreground break-words">{ex.subjectName}</p>
                       </div>
                       <p className="mt-1 font-mono text-xs text-muted-subtle">{formatMonthDay(ex.date)}{ex.time ? ` · ${ex.time}` : ""}{ex.venue ? ` · ${ex.venue}` : ""}</p>
                     </div>
-                    <div className="flex gap-1">
+                    <div className="flex shrink-0 gap-1">
                       <button type="button" aria-label="Edit exam" onClick={() => { setEditingExId(ex.id); setExSub(ex.subjectName); setExType(ex.type); setExDate(ex.date); setExTime(ex.time ?? ""); setExVenue(ex.venue ?? ""); setExSyllabus(ex.syllabus ?? ""); }} className="p-2 text-muted-subtle hover:text-foreground cursor-pointer"><Pencil className="h-3.5 w-3.5" /></button>
                       <button type="button" aria-label="Delete exam" onClick={() => store.update((p) => ({ ...p, exams: p.exams.filter((x) => x.id !== ex.id) }))} className="p-2 text-muted-subtle hover:text-destructive cursor-pointer"><Trash2 className="h-3.5 w-3.5" /></button>
                     </div>
@@ -650,9 +650,9 @@ export function AcademicsModule() {
             </select>
           </CardHeader>
           <CardContent className="space-y-4">
-            <form onSubmit={handleSaveRevision} className="grid gap-2.5 sm:grid-cols-5 rounded-xl border border-border bg-surface p-3.5 items-end">
+            <form onSubmit={handleSaveRevision} className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5 rounded-xl border border-border bg-surface p-3.5 items-end">
               <Input placeholder="Subject" value={revSub} onChange={(e) => setRevSub(e.target.value)} className="h-9 text-xs" required />
-              <Input placeholder="Topic / unit" value={revTopic} onChange={(e) => setRevTopic(e.target.value)} className="h-9 text-xs sm:col-span-2" required />
+              <Input placeholder="Topic / unit" value={revTopic} onChange={(e) => setRevTopic(e.target.value)} className="h-9 text-xs sm:col-span-2 lg:col-span-2" required />
               <select value={revConf} onChange={(e) => setRevConf(e.target.value as RevisionItem["confidence"])} className="h-9 rounded-xl border border-border bg-card px-2.5 text-xs text-foreground">
                 <option value="low">Low confidence</option>
                 <option value="medium">Medium confidence</option>

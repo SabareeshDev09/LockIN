@@ -293,8 +293,8 @@ export function FinanceModule() {
               </CardTitle>
               <CardDescription>Log allowances, freelance income, and daily expenses in INR.</CardDescription>
             </div>
-            <div className="flex gap-2">
-              <Input placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} className="h-9 w-36 text-xs" />
+            <div className="flex flex-wrap gap-2">
+              <Input placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} className="h-9 flex-1 min-w-[140px] sm:w-36 sm:flex-none text-xs" />
               <select aria-label="Filter transactions by type" value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} className="h-9 rounded-xl border border-border bg-surface px-2.5 text-xs text-foreground">
                 <option value="all">All</option>
                 <option value="income">Income</option>
@@ -303,7 +303,7 @@ export function FinanceModule() {
             </div>
           </CardHeader>
           <CardContent className="space-y-4">
-            <form onSubmit={handleSaveTx} className="grid gap-2.5 sm:grid-cols-6 rounded-xl border border-border bg-surface p-3.5 items-end">
+            <form onSubmit={handleSaveTx} className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-6 rounded-xl border border-border bg-surface p-3.5 items-end">
               <select
                 value={txType}
                 onChange={(e) => {
@@ -362,7 +362,7 @@ export function FinanceModule() {
             <CardDescription>Track hardware funds, emergency buffers, and course savings.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <form onSubmit={handleSaveGoal} className="grid gap-2.5 sm:grid-cols-4 rounded-xl border border-border bg-surface p-3.5 items-end">
+            <form onSubmit={handleSaveGoal} className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4 rounded-xl border border-border bg-surface p-3.5 items-end">
               <Input placeholder="Goal (e.g., STM32 Dev Kit)" value={sgTitle} onChange={(e) => setSgTitle(e.target.value)} className="h-9 text-xs sm:col-span-2" required />
               <Input type="number" min={1} placeholder="Target ₹" value={sgTarget} onChange={(e) => setSgTarget(e.target.value)} className="h-9 text-xs" required />
               <Button type="submit" size="sm" className="h-9">{editingSgId ? "Update" : "Add goal"}</Button>
@@ -517,7 +517,7 @@ export function FinanceModule() {
             <CardDescription>Track personal finance fundamentals like budgeting, UPI awareness, index investing, and tax basics.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <form onSubmit={handleAddMilestone} className="grid gap-2.5 sm:grid-cols-4 rounded-xl border border-border bg-surface p-3.5 items-end">
+            <form onSubmit={handleAddMilestone} className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4 rounded-xl border border-border bg-surface p-3.5 items-end">
               <Input placeholder="Learning milestone" value={lmTitle} onChange={(e) => setLmTitle(e.target.value)} className="h-9 text-xs sm:col-span-2" required />
               <Input placeholder="Notes (optional)" value={lmDesc} onChange={(e) => setLmDesc(e.target.value)} className="h-9 text-xs" />
               <Button type="submit" size="sm" className="h-9"><Plus className="h-3.5 w-3.5" /> Add</Button>

@@ -523,7 +523,7 @@ export function BodyModule() {
             <CardContent className="space-y-4">
               <form
                 onSubmit={handleSaveWeight}
-                className="grid gap-2.5 sm:grid-cols-4 rounded-xl border border-border bg-surface p-3.5 items-end"
+                className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4 rounded-xl border border-border bg-surface p-3.5 items-end"
               >
                 <div className="space-y-1">
                   <Label htmlFor="b-wdate">Date</Label>
@@ -570,10 +570,10 @@ export function BodyModule() {
                   <ul className="space-y-1.5 max-h-52 overflow-y-auto pr-1">
                     {[...sortedWeights].reverse().map((entry) => (
                       <li key={entry.id} className="flex items-center justify-between gap-2 rounded-xl border border-border bg-surface px-3 py-2 text-xs">
-                        <div>
+                        <div className="min-w-0 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
                           <span className="font-mono text-muted">{entry.date}</span>
-                          <span className="ml-3 font-semibold text-foreground tabular-nums">{entry.weightKg} kg</span>
-                          {entry.note && <span className="ml-2 text-muted-subtle">· {entry.note}</span>}
+                          <span className="font-semibold text-foreground tabular-nums">{entry.weightKg} kg</span>
+                          {entry.note && <span className="truncate text-muted-subtle">· {entry.note}</span>}
                         </div>
                         <div className="flex gap-1">
                           <button type="button" aria-label="Edit weight" onClick={() => { setEditingWeightId(entry.id); setWDate(entry.date); setWKg(String(entry.weightKg)); setWNote(entry.note ?? ""); }} className="p-1.5 text-muted-subtle hover:text-foreground cursor-pointer"><Pencil className="h-3.5 w-3.5" /></button>
@@ -597,8 +597,8 @@ export function BodyModule() {
               <CardDescription>Daily hydration tracker with editable target.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="flex items-center justify-between gap-2">
-                <Input type="date" max={today} value={waterDate} onChange={(e) => setWaterDate(e.target.value)} className="h-9 text-xs" aria-label="Water intake date" />
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <Input type="date" max={today} value={waterDate} onChange={(e) => setWaterDate(e.target.value)} className="h-9 flex-1 min-w-[140px] text-xs" aria-label="Water intake date" />
                 <div className="flex items-center gap-1.5 text-xs text-muted shrink-0">
                   <span>Goal</span>
                   <Input
@@ -677,7 +677,7 @@ export function BodyModule() {
             <CardDescription>Duration, distance, and consistency history.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <form onSubmit={handleSaveWalk} className="grid gap-2.5 sm:grid-cols-5 rounded-xl border border-border bg-surface p-3.5 items-end">
+            <form onSubmit={handleSaveWalk} className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5 rounded-xl border border-border bg-surface p-3.5 items-end">
               <div className="space-y-1">
                 <Label htmlFor="walk-date">Date</Label>
                 <Input id="walk-date" type="date" max={today} value={walkDate} onChange={(e) => setWalkDate(e.target.value)} className="h-9 text-xs" required />
@@ -752,12 +752,12 @@ export function BodyModule() {
           </CardHeader>
           <CardContent className="space-y-4">
             <form onSubmit={handleSaveWorkout} className="space-y-2.5 rounded-xl border border-border bg-surface p-3.5">
-              <div className="grid gap-2.5 sm:grid-cols-4">
+              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
                 <Input placeholder="Workout title" value={woTitle} onChange={(e) => setWoTitle(e.target.value)} className="h-9 text-xs sm:col-span-2" required />
                 <Input type="date" max={today} value={woDate} onChange={(e) => setWoDate(e.target.value)} className="h-9 text-xs" />
                 <Input type="number" min={1} placeholder="Minutes" value={woDur} onChange={(e) => setWoDur(e.target.value)} className="h-9 text-xs" />
               </div>
-              <div className="grid gap-2.5 sm:grid-cols-4">
+              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
                 <select value={woType} onChange={(e) => setWoType(e.target.value as WorkoutLog["type"])} className="h-9 rounded-xl border border-border bg-card px-2.5 text-xs text-foreground">
                   <option value="walking">Walking</option>
                   <option value="strength">Strength</option>
@@ -880,7 +880,7 @@ export function BodyModule() {
             <CardDescription>Break your lean athletic goal into clear, achievable checkpoints.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <form onSubmit={handleSaveMilestone} className="grid gap-2.5 sm:grid-cols-4 rounded-xl border border-border bg-surface p-3.5 items-end">
+            <form onSubmit={handleSaveMilestone} className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4 rounded-xl border border-border bg-surface p-3.5 items-end">
               <div className="space-y-1 sm:col-span-2">
                 <Label htmlFor="ms-title">Milestone</Label>
                 <Input id="ms-title" placeholder="e.g., First 30-day walking streak" value={msTitle} onChange={(e) => setMsTitle(e.target.value)} className="h-9 text-xs" required />

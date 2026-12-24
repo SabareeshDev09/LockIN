@@ -35,13 +35,13 @@ export function AppShell({ children }: AppShellProps) {
 
         <div
           className={cn(
-            "flex min-h-screen flex-col transition-[padding-left] duration-200 ease-out",
+            "flex min-h-screen min-w-0 flex-col transition-[padding-left] duration-200 ease-out",
             isCollapsed ? "md:pl-[72px]" : "md:pl-[72px] lg:pl-[252px]"
           )}
         >
           <MobileNav userName={profile.name} />
 
-          <main className="flex-1 w-full max-w-[1280px] mx-auto px-4 py-6 sm:px-6 lg:px-8 lg:py-8 pb-28 md:pb-10">
+          <main className="flex-1 w-full min-w-0 max-w-[1280px] mx-auto px-3.5 py-5 sm:px-6 lg:px-8 lg:py-8 pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pb-10">
             <ConnectivityBanner />
             {children}
           </main>

@@ -332,13 +332,13 @@ export function RoutinesModule() {
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
                 aria-label="Routine check-in date"
-                className="h-9 w-40 text-xs"
+                className="h-9 w-full sm:w-40 text-xs"
               />
             </CardHeader>
             <CardContent className="space-y-3">
               <form
                 onSubmit={handleSaveStep}
-                className="grid gap-2.5 sm:grid-cols-5 rounded-xl border border-border bg-surface p-3.5 items-end"
+                className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5 rounded-xl border border-border bg-surface p-3.5 items-end"
               >
                 <select
                   aria-label="Routine block"

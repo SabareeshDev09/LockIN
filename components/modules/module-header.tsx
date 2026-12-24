@@ -26,11 +26,11 @@ export function ModuleHeader({
   return (
     <div className="space-y-4">
       <section className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className="flex items-start gap-3.5">
+        <div className="flex min-w-0 items-start gap-3.5">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-border-strong bg-card text-accent">
             <ModuleIcon name={icon} className="h-5 w-5" />
           </div>
-          <div className="space-y-1">
+          <div className="min-w-0 space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="accent">
                 <Lock className="h-3 w-3" />

@@ -47,13 +47,14 @@ export function SidebarNav({
       <Link
         key={item.id}
         href={item.href}
+        title={item.label}
         aria-current={isActive ? "page" : undefined}
         className={cn(
-          "group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50",
+          "group relative flex items-center gap-3 rounded-xl py-2.5 text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50",
           isActive
             ? "bg-card-elevated text-foreground border border-border-strong"
             : "border border-transparent text-muted hover:bg-card/80 hover:text-foreground",
-          isCollapsed ? "justify-center px-0" : "lg:justify-start justify-center lg:px-3 px-0"
+          isCollapsed ? "justify-center px-0" : "justify-center px-0 lg:justify-start lg:px-3"
         )}
       >
         {isActive && (
@@ -185,6 +186,7 @@ export function SidebarNav({
       <div className="border-t border-border/80 p-3 space-y-1.5">
         <Link
           href="/profile"
+          title={`${userName} — Profile`}
           className={cn(
             "flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50",
             isCollapsed ? "justify-center" : "justify-center lg:justify-start"
@@ -212,10 +214,11 @@ export function SidebarNav({
           <button
             type="button"
             onClick={onSignOut}
+            title="Sign Out"
             aria-label="Sign out"
             className={cn(
               "flex w-full items-center gap-3 rounded-xl px-3 py-2 text-xs font-medium text-muted-subtle transition-colors hover:bg-destructive/10 hover:text-destructive cursor-pointer",
-              isCollapsed ? "justify-center px-0" : "justify-center lg:justify-start"
+              isCollapsed ? "justify-center px-0" : "justify-center px-0 lg:justify-start lg:px-3"
             )}
           >
             <LogOut className="h-4 w-4 shrink-0" />

@@ -67,10 +67,10 @@ export function DashboardView() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-2">
             <Skeleton className="h-5 w-40 rounded-full" />
-            <Skeleton className="h-9 w-72" />
-            <Skeleton className="h-4 w-56" />
+            <Skeleton className="h-9 w-64 max-w-full sm:w-72" />
+            <Skeleton className="h-4 w-52 max-w-full sm:w-56" />
           </div>
-          <Skeleton className="h-11 w-40 rounded-xl" />
+          <Skeleton className="h-11 w-full sm:w-40 rounded-xl" />
         </div>
         <Skeleton className="h-28 w-full rounded-2xl" />
         <div className="grid gap-4 sm:grid-cols-3">
@@ -115,8 +115,8 @@ export function DashboardView() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <Button asChild variant="outline" size="sm" className="h-10">
+        <div className="flex w-full items-center gap-2.5 sm:w-auto">
+          <Button asChild variant="outline" size="sm" className="h-10 shrink-0">
             <Link href="/profile">
               <UserRound className="h-3.5 w-3.5" />
               Profile
@@ -126,7 +126,7 @@ export function DashboardView() {
             type="button"
             size="lg"
             onClick={() => openStartNow(null)}
-            className="h-10 px-5 text-sm font-semibold tracking-wide"
+            className="h-10 flex-1 sm:flex-none px-5 text-sm font-semibold tracking-wide"
           >
             <Zap className="h-4 w-4 fill-current" />
             START NOW
@@ -256,7 +256,7 @@ export function DashboardView() {
 
       {/* 3, 5. Today's Tasks & Habit Tracker */}
       <section className="grid gap-4 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+        <div className="min-w-0 lg:col-span-2">
           <TaskPanel
             tasks={dashboard.selectedDayTasks}
             selectedDate={dashboard.selectedDate}

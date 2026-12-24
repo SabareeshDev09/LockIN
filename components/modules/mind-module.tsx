@@ -342,7 +342,7 @@ export function MindModule() {
             <Input type="date" max={today} value={habitDate} onChange={(e) => setHabitDate(e.target.value)} className="h-9 w-40 text-xs" aria-label="Habit log date" />
           </CardHeader>
           <CardContent className="space-y-4">
-            <form onSubmit={handleSaveHabit} className="grid gap-2.5 sm:grid-cols-4 rounded-xl border border-border bg-surface p-3.5 items-end">
+            <form onSubmit={handleSaveHabit} className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4 rounded-xl border border-border bg-surface p-3.5 items-end">
               <Input placeholder="Habit name, e.g., No phone first 30m" value={hTitle} onChange={(e) => setHTitle(e.target.value)} className="h-9 text-xs sm:col-span-2" required />
               <select value={hCat} onChange={(e) => setHCat(e.target.value as MindHabit["category"])} className="h-9 rounded-xl border border-border bg-card px-2.5 text-xs text-foreground">
                 <option value="focus">Focus</option>
@@ -640,25 +640,25 @@ export function MindModule() {
                 <Label>How are you feeling?</Label>
                 <Input type="date" max={today} value={mDate} onChange={(e) => setMDate(e.target.value)} className="h-9 w-40 text-xs" />
               </div>
-              <div className="grid grid-cols-5 gap-2">
+              <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
                 {MOOD_OPTIONS.map((opt) => (
                   <button
                     key={opt.mood}
                     type="button"
                     onClick={() => setMValue(opt.mood)}
                     className={cn(
-                      "rounded-xl border py-3 px-1 text-center transition-colors cursor-pointer",
+                      "min-w-0 rounded-xl border py-2.5 sm:py-3 px-0.5 sm:px-1 text-center transition-colors cursor-pointer",
                       mValue === opt.mood ? "border-accent/50 bg-accent-soft text-accent" : "border-border bg-card text-muted hover:text-foreground"
                     )}
                   >
-                    <div className="text-lg font-semibold tabular-nums">{opt.mood}</div>
-                    <div className="text-[10px] mt-0.5 truncate">{opt.label}</div>
+                    <div className="text-base sm:text-lg font-semibold tabular-nums">{opt.mood}</div>
+                    <div className="text-[9px] sm:text-[10px] mt-0.5 truncate">{opt.label}</div>
                   </button>
                 ))}
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-col gap-2 sm:flex-row">
                 <Input placeholder="Optional context note" value={mNote} onChange={(e) => setMNote(e.target.value)} className="h-9 text-xs" />
-                <Button type="submit" size="sm" className="h-9">Save mood</Button>
+                <Button type="submit" size="sm" className="h-9 shrink-0">Save mood</Button>
               </div>
             </form>
 

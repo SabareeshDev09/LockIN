@@ -55,16 +55,16 @@ export function TransformationProgress({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 self-start sm:self-center">
+          <div className="flex w-full items-center gap-2 sm:w-auto sm:justify-end">
             {editing ? (
-              <div className="flex items-center gap-1.5">
+              <div className="flex w-full flex-wrap items-center gap-1.5 sm:w-auto">
                 <Input
                   type="date"
                   value={draftDate}
                   max={todayKey}
                   onChange={(e) => setDraftDate(e.target.value)}
                   aria-label="90-day start date"
-                  className="h-8 w-36 px-2 text-xs"
+                  className="h-8 flex-1 min-w-[130px] sm:w-36 sm:flex-none px-2 text-xs"
                 />
                 <Button
                   type="button"

@@ -343,7 +343,7 @@ export function EnglishModule() {
             </CardHeader>
             <CardContent className="space-y-4">
               <form onSubmit={handleSaveSpeaking} className="space-y-2.5 rounded-xl border border-border bg-surface p-3.5">
-                <div className="grid gap-2.5 sm:grid-cols-4">
+                <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
                   <Input placeholder="Topic spoken about" value={spTopic} onChange={(e) => setSpTopic(e.target.value)} className="h-9 text-xs sm:col-span-2" required />
                   <Input type="date" max={today} value={spDate} onChange={(e) => setSpDate(e.target.value)} className="h-9 text-xs" />
                   <Input type="number" min={1} value={spMin} onChange={(e) => setSpMin(e.target.value)} className="h-9 text-xs" placeholder="Minutes" />
@@ -405,8 +405,8 @@ export function EnglishModule() {
               </CardTitle>
               <CardDescription>Save practical words with your own example sentences.</CardDescription>
             </div>
-            <div className="flex gap-2">
-              <Input placeholder="Search..." value={vSearch} onChange={(e) => setVSearch(e.target.value)} className="h-9 w-36 text-xs" />
+            <div className="flex flex-wrap gap-2">
+              <Input placeholder="Search..." value={vSearch} onChange={(e) => setVSearch(e.target.value)} className="h-9 flex-1 min-w-[140px] sm:w-36 sm:flex-none text-xs" />
               <select aria-label="Filter vocabulary mastery" value={vFilter} onChange={(e) => setVFilter(e.target.value)} className="h-9 rounded-xl border border-border bg-surface px-2.5 text-xs text-foreground">
                 <option value="all">All</option>
                 <option value="learning">Learning</option>
@@ -421,7 +421,7 @@ export function EnglishModule() {
                 <Input placeholder="Word / phrase" value={vWord} onChange={(e) => setVWord(e.target.value)} className="h-9 text-xs" required />
                 <Input placeholder="Clear meaning" value={vMeaning} onChange={(e) => setVMeaning(e.target.value)} className="h-9 text-xs sm:col-span-2" required />
               </div>
-              <div className="grid gap-2.5 sm:grid-cols-4">
+              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
                 <Input placeholder="Your example sentence" value={vEx} onChange={(e) => setVEx(e.target.value)} className="h-9 text-xs sm:col-span-2" />
                 <select value={vMastery} onChange={(e) => setVMastery(e.target.value as VocabItem["mastery"])} className="h-9 rounded-xl border border-border bg-card px-2.5 text-xs text-foreground">
                   <option value="learning">Learning</option>
@@ -468,7 +468,7 @@ export function EnglishModule() {
             <CardDescription>Track weak grammar rules until they become automatic.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <form onSubmit={handleSaveGrammar} className="grid gap-2.5 sm:grid-cols-4 rounded-xl border border-border bg-surface p-3.5 items-end">
+            <form onSubmit={handleSaveGrammar} className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4 rounded-xl border border-border bg-surface p-3.5 items-end">
               <Input placeholder="Topic (e.g., Conditionals, Articles)" value={gTopic} onChange={(e) => setGTopic(e.target.value)} className="h-9 text-xs sm:col-span-2" required />
               <Input placeholder="Score (e.g., 8/10)" value={gScore} onChange={(e) => setGScore(e.target.value)} className="h-9 text-xs" />
               <Button type="submit" size="sm" className="h-9">{editingGId ? "Update" : "Log drill"}</Button>
@@ -525,7 +525,7 @@ export function EnglishModule() {
           </CardHeader>
           <CardContent className="space-y-4">
             <form onSubmit={handleSaveReading} className="space-y-2.5 rounded-xl border border-border bg-surface p-3.5">
-              <div className="grid gap-2.5 sm:grid-cols-4">
+              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
                 <Input placeholder="Title" value={rTitle} onChange={(e) => setRTitle(e.target.value)} className="h-9 text-xs sm:col-span-2" required />
                 <select value={rType} onChange={(e) => setRType(e.target.value as ReadingLog["type"])} className="h-9 rounded-xl border border-border bg-card px-2.5 text-xs text-foreground">
                   <option value="article">Article</option>
@@ -632,7 +632,7 @@ export function EnglishModule() {
                         <p className="text-sm font-medium text-foreground">{sec.skill}</p>
                         <span className="font-mono text-xs text-accent tabular-nums">{sec.progressPercent}%</span>
                       </div>
-                      <div className="grid grid-cols-3 gap-2">
+                      <div className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-3">
                         <div className="space-y-1">
                           <span className="text-[10px] text-muted-subtle">Current</span>
                           <Input value={sec.currentScore} onChange={(e) => updateExamSection(sec.id, { currentScore: e.target.value })} className="h-8 text-xs" />

@@ -76,9 +76,9 @@ export function SleepSummaryCard({
   return (
     <Card className="flex flex-col">
       <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0 pb-3">
-        <div>
+        <div className="min-w-0">
           <CardTitle className="flex items-center gap-2">
-            <Moon className="h-4 w-4 text-accent" />
+            <Moon className="h-4 w-4 shrink-0 text-accent" />
             Sleep Summary
           </CardTitle>
           <CardDescription className="mt-1">
@@ -89,6 +89,7 @@ export function SleepSummaryCard({
         <Button
           type="button"
           size="sm"
+          className="shrink-0"
           variant={showForm ? "secondary" : "outline"}
           onClick={handleOpen}
         >
@@ -177,18 +178,18 @@ export function SleepSummaryCard({
 
         {entry ? (
           <div className="space-y-3">
-            <div className="flex items-end justify-between gap-2 rounded-xl border border-border bg-surface p-4">
+            <div className="flex flex-col gap-2.5 rounded-xl border border-border bg-surface p-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="text-xs text-muted">Duration</p>
                 <p className="mt-1 text-2xl font-semibold text-foreground tabular-nums">
                   {entry.durationHours} <span className="text-xs font-normal text-muted-subtle">hrs</span>
                 </p>
               </div>
-              <div className="text-right space-y-1">
+              <div className="space-y-1 sm:text-right">
                 <p className="font-mono text-xs text-muted tabular-nums">
                   {entry.bedtime} → {entry.wakeTime}
                 </p>
-                <div className="flex items-center justify-end gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5 sm:justify-end">
                   {isEarlyBedtime(entry.bedtime) && (
                     <Badge variant="accent">Early bedtime</Badge>
                   )}

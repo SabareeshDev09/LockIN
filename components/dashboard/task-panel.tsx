@@ -89,8 +89,8 @@ export function TaskPanel({
   return (
     <Card className="flex flex-col">
       <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0 pb-4">
-        <div>
-          <CardTitle className="flex items-center gap-2">
+        <div className="min-w-0">
+          <CardTitle className="flex flex-wrap items-center gap-2">
             <span>{isToday ? "Today's Tasks" : `Tasks · ${formatMonthDay(selectedDate)}`}</span>
             {tasks.length > 0 && (
               <Badge variant="subtle" className="tabular-nums">
@@ -106,6 +106,7 @@ export function TaskPanel({
         <Button
           type="button"
           size="sm"
+          className="shrink-0"
           variant={showForm ? "secondary" : "default"}
           onClick={handleOpenForm}
         >

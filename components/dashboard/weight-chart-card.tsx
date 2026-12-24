@@ -91,9 +91,9 @@ export function WeightChartCard({
   return (
     <Card className="flex flex-col">
       <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0 pb-3">
-        <div>
+        <div className="min-w-0">
           <CardTitle className="flex items-center gap-2">
-            <Scale className="h-4 w-4 text-accent" />
+            <Scale className="h-4 w-4 shrink-0 text-accent" />
             Weight Progress
           </CardTitle>
           <CardDescription className="mt-1">
@@ -115,6 +115,7 @@ export function WeightChartCard({
         <Button
           type="button"
           size="sm"
+          className="shrink-0"
           variant={showForm ? "secondary" : "outline"}
           onClick={handleOpen}
         >
@@ -235,7 +236,7 @@ export function WeightChartCard({
             </div>
 
             {latest && (
-              <div className="flex items-center justify-between rounded-xl border border-border bg-surface px-3 py-2 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface px-3 py-2 text-xs">
                 <span className="text-muted">
                   Latest entry:{" "}
                   <strong className="text-foreground tabular-nums">

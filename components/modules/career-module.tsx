@@ -368,7 +368,7 @@ export function CareerModule() {
             <CardContent className="space-y-4">
               {showCustomForm && (
                 <form onSubmit={handleAddCustomMission} className="space-y-2.5 rounded-xl border border-border-strong bg-surface p-3.5">
-                  <div className="grid gap-2.5 sm:grid-cols-4">
+                  <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
                     <Input placeholder="Custom mission title" value={cmTitle} onChange={(e) => setCmTitle(e.target.value)} className="h-9 text-xs sm:col-span-2" required />
                     <select value={cmDomain} onChange={(e) => setCmDomain(e.target.value as CareerDomainId)} className="h-9 rounded-xl border border-border bg-card px-2 text-xs text-foreground">
                       {CAREER_DOMAINS.map((d) => <option key={d.id} value={d.id}>{d.shortTitle}</option>)}
@@ -595,7 +595,7 @@ export function CareerModule() {
             <CardDescription>Internship goals, certifications, portfolio launches, and resume targets.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <form onSubmit={handleSaveMilestone} className="grid gap-2.5 sm:grid-cols-4 rounded-xl border border-border bg-surface p-3.5 items-end">
+            <form onSubmit={handleSaveMilestone} className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4 rounded-xl border border-border bg-surface p-3.5 items-end">
               <Input placeholder="Milestone title" value={msTitle} onChange={(e) => setMsTitle(e.target.value)} className="h-9 text-xs sm:col-span-2" required />
               <Input type="date" value={msDate} onChange={(e) => setMsDate(e.target.value)} className="h-9 text-xs" />
               <Button type="submit" size="sm" className="h-9">{editingMsId ? "Update" : "Add"}</Button>

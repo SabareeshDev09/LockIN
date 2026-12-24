@@ -49,6 +49,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior-y: none;
+  overflow-x: clip;
 }
 
 ::selection {
@@ -85,4 +86,13 @@ body {
 
 .safe-pt {
   padding-top: max(0rem, env(safe-area-inset-top));
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
