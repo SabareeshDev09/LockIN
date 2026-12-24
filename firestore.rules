@@ -1,0 +1,50 @@
+rules_version = '2';
+
+// LOCK IN — Restrictive single-owner Cloud Firestore security rules.
+// Security is strictly enforced server-side regardless of frontend checks.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated()
+        && request.auth.uid == "XdaQahGxYLgkNSBVfIA4QbxxLUh1"
+        && request.auth.uid == userId;
+    }
+
+    function isAllowedModuleId(moduleId) {
+      return moduleId in ["body", "mind", "academics", "career", "english", "finance", "progress", "reminders", "routines"];
+    }
+
+    // Owner onboarding profile
+    match /users/{userId}/profile/onboarding {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && request.resource.data is map
+        && request.resource.data.size() <= 40;
+    }
+
+    // Owner command center dashboard state
+    match /users/{userId}/dashboard/state {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && request.resource.data is map;
+    }
+
+    // Owner independent modules (fitness/body, journal/mind, academics, career, english, finance)
+    match /users/{userId}/modules/{moduleId} {
+      allow read, delete: if isOwner(userId) && isAllowedModuleId(moduleId);
+      allow create, update: if isOwner(userId)
+        && isAllowedModuleId(moduleId)
+        && request.resource.data is map;
+    }
+
+    // Default deny: blocks all unauthenticated users, all other authenticated UIDs,
+    // and every undocumented collection or subcollection.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
